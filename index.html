@@ -67,7 +67,7 @@
   <section class="concerns">
     <div class="container">
       <p class="concerns-lead">こんなお悩みはありませんか？</p>
-      <div class="concerns-list">
+      <div class="concerns-list fade-up">
         <span>慢性的腰痛</span>
         <span>首こり肩こり</span>
         <span>頭痛</span>
@@ -109,7 +109,7 @@
             <p>痛みや歪みの原因を解明しそれが何かをお伝えしながら施術します。体質改善や体質向上を希望の方は、運動指導・栄養指導などを計画的に指示指導いたします。</p>
           </div>
         </div>
-        <div class="reason-item">
+        <div class="reason-item fade-up">
           <div class="reason-img">
             <img src="https://kaitaishinshou.jp/assets/images/reason_03.jpg" alt="理由3">
           </div>
@@ -130,7 +130,7 @@
         <p class="section-en">GREETING</p>
         <h2 class="section-title">ごあいさつ</h2>
       </div>
-      <div class="greeting-wrap">
+      <div class="greeting-wrap fade-up">
         <div class="greeting-photos">
           <img src="https://kaitaishinshou.jp/assets/images/greeting_01.jpg" alt="施術風景1" class="greeting-img-main">
           <img src="https://kaitaishinshou.jp/assets/images/greeting_02.jpg" alt="施術風景2" class="greeting-img-sub">
@@ -159,7 +159,7 @@
         <p class="section-en">PRICE</p>
         <h2 class="section-title">基本料金</h2>
       </div>
-      <div class="price-wrap">
+      <div class="price-wrap fade-up">
         <div class="price-item">
           <p class="price-label">通常メニュー</p>
           <p class="price-num">¥7,000<span>（税込）/ 60分</span></p>
@@ -186,7 +186,7 @@
         <p class="section-en light">RESERVATION</p>
         <h2 class="section-title light">ご予約方法</h2>
       </div>
-      <div class="reserve-wrap">
+      <div class="reserve-wrap fade-up">
         <a href="https://line.me/R/ti/p/@829mfhah" class="reserve-item" target="_blank" rel="noopener">
           <p class="reserve-label">LINE</p>
           <p class="reserve-desc">LINEからかんたんにご予約いただけます</p>
@@ -227,7 +227,7 @@
         <p class="section-en">ACCESS</p>
         <h2 class="section-title">アクセス</h2>
       </div>
-      <div class="access-wrap">
+      <div class="access-wrap fade-up">
         <div class="access-info">
           <h3>理学塾 解体新床</h3>
           <p class="access-company">Harmonie-アルモ-株式会社</p>
@@ -298,8 +298,18 @@
         e.preventDefault();
         const target = document.querySelector(href);
         if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' });
+          });          ← 今あるコードの最後（301行目あたり）
+    
+    // ↓ここに追加↓
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) {
+          el.target.classList.add('visible');
+        }
       });
-    });
+    }, { threshold: 0.15 });
+    fadeEls.forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
